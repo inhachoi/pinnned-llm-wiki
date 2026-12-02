@@ -1,8 +1,8 @@
 ---
 status: current
 owner: product
-sources: []
-verified: 2026-11-22
+sources: [fe#194]
+verified: 2026-12-02
 ---
 
 # 확정 결정
@@ -118,3 +118,12 @@ verified: 2026-11-22
 - 이유: 개인정보처리방침 7조가 "팟 탈퇴 시 해당 사용자가 팟에 남긴 여행 기록과 사진을 삭제"로 정했고 서버 구현이 같다.
 - 출처: notion:privacy-policy 7조(시행 2026-10-05), `be:src/main/kotlin/udumeoli/tripphoto/party/service/PartyCommandService.kt`의 `leaveParty`
 - 영향: Q17을 닫는다. SPEC-17 §6-1의 "실행자의 팟에 속한 모든 데이터 영구 삭제" 문장은 낡은 내용이다. 현재 서버는 기록이 모두 사라진 핀을 함께 지운다. 강퇴는 이 규칙을 따르지 않는다(Q20).
+
+<a id="d-012"></a>
+
+## D-012. 아이폰 초대 웹은 앱 열기·설치/업데이트·웹 참여를 선택하게 한다 (2026-12-02)
+
+- 결정: 아이폰 웹의 유효한 초대 링크 진입에서 로그인 전에 선택형 팝업을 표시한다. 앱 내부에서는 기존 참여 흐름을 유지한다.
+- 이유: 앱 설치 여부를 추측한 자동 스토어 이동 없이 앱 실행·설치·웹 참여 경로를 각각 제공한다.
+- 출처: [fe#194](https://github.com/mash-up-kr/Pinnned/pull/194)의 `wiki:` 줄·본문, `fe:src/features/invite-app-prompt/ui/InviteAppPrompt.tsx`.
+- 영향: Q24의 아이폰 초대 진입 범위를 정한다. 일반 모바일 웹 진입·Android 적용은 Q24에 남긴다. 상세 규칙은 [invite-app](product/invite-app.md)에 둔다.

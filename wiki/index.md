@@ -22,6 +22,7 @@ verified: 2026-11-27
 | 쪽 | FE 경로 | 키워드 |
 | --- | --- | --- |
 | [product/auth-onboarding.md](product/auth-onboarding.md) | `pages/landing` `pages/login-callback` `pages/signup` `features/auth` `features/onboarding` | 로그인, 회원가입, 닉네임, 아바타, 권한 팝업, 로딩 |
+| [product/invite-app.md](product/invite-app.md) | `features/invite-app-prompt` `pages/pot-join` `app/routes/i.$code` `app/routes/pot-start` | 아이폰 초대 웹, 앱 열기, 설치·업데이트, 웹 참여, Q24 |
 | [product/pot.md](product/pot.md) | `pages/pot-start` `pages/pot-create` `pages/pot-join` `widgets/pot-dropdown` `entities/travel-pot` `pages/my-page`(팟 편집) | 팟 생성, 초대코드 6자리, 정원 6명, 티켓, 팟 전환, 팟 삭제·나가기, 팟장 |
 | [product/map.md](product/map.md) | `pages/map-google` `widgets/travel-map-google` `entities/region` | 줌 단계, 대표 키워드, 동률, 핀, 툴팁, 바텀시트, 첫 진입 가이드 |
 | [product/record-upload.md](product/record-upload.md) | `features/travel-record` `entities/photo` | 키워드 선택, 사진 선택, 코멘트, 미리보기, 업로드 완료 |
@@ -48,6 +49,7 @@ BE에서 제품 동작(`tripphoto/trip` `tripphoto/party` `tripphoto/user`)을 �
 | [system/analytics.md](system/analytics.md) | `shared/api/analytics*.ts` `shared/api/google-analytics.ts` `shared/api/remote-config.ts` `entities/travel-pot/lib/invite-tracking.ts` `trackEvent` 호출부 | 이벤트 이름·시점, GA4, signup_completed, 초대 공유·열림, app_platform, 초대코드 미전송, Firebase, Remote Config, A/B 테스트 |
 | [system/notion-sources.md](system/notion-sources.md) | 노션 문서를 근거로 쓰려 할 때 | 근거로 쓰는 쪽, 이유만 참고하는 쪽, 낡은 API 가이드, `notion:` ID |
 | [system/infra.md](system/infra.md) | 배포·호스팅·봇 | FE·BE·썸네일·봇이 도는 곳 |
+| [system/app.md](system/app.md) | 앱 WebView·딥링크·로그인 복귀·앱 설치 연결을 바꿀 때 | 앱 레포, 운영 웹, 스킴, User-Agent, App Store, 지원 버전, Android 출시 확인 |
 | [design/figma-baseline.md](design/figma-baseline.md) | Figma URL을 받았을 때 | 최종 페이지 하나만 기준, 영역별 노드, 미수집 패널, 레거시 디자인 시스템 |
 | [log.md](log.md) | 위키를 갱신할 때 | 수집·수정 기록 |
 

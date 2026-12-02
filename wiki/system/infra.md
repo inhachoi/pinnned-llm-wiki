@@ -13,6 +13,7 @@ verified: 2026-11-22
 
 | 조각 | 어디서 | 배포 방식 | 근거 |
 | --- | --- | --- | --- |
+| 모바일 앱 | iOS·Android WebView | EAS 빌드·스토어 제출 설정, 운영 웹 변경도 앱 화면에 반영 | [app.md](app.md)의 로컬 앱 출처·확인 범위 |
 | 웹 앱 (SSR 포함) | Vercel | FE 레포 `main` push → GitHub Actions가 빌드 후 운영 배포 | `fe:.github/workflows/deploy.yml` |
 | Storybook | GitHub Pages | `storybook` 라벨이 붙은 PR마다 | `fe:.github/workflows/storybook-deploy.yml` |
 | API 서버 | OCI 컴퓨트 VM 1대, Docker 컨테이너 | BE 레포 `main` push → 이미지를 빌드해 SSH로 전송·재기동 | `be:.github/workflows/deploy.yml`, `be:docker-compose.yml` |
