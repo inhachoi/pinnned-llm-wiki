@@ -1,8 +1,8 @@
 ---
 status: current
 owner: fe
-sources: [fe#154, fe#166, fe#175, fe:src/shared/api/analytics.ts, fe:src/shared/api/google-analytics.ts, fe:src/shared/api/analytics-runtime.tsx, fe:src/shared/api/remote-config.ts, fe:src/shared/api/firebase.ts, fe:src/entities/travel-pot/lib/invite-tracking.ts, notion:privacy-policy, notion:remote-config-server, be:src/main/kotlin/udumeoli/tripphoto/config/remote/RemoteConfigClient.kt]
-verified: 2026-11-22
+sources: [fe#154, fe#166, fe#175, fe:src/shared/api/analytics.ts, fe:src/shared/api/google-analytics.ts, fe:src/shared/api/analytics-runtime.tsx, fe:src/shared/api/remote-config.ts, fe:src/shared/api/firebase.ts, fe:src/entities/travel-pot/lib/invite-tracking.ts, notion:privacy-policy, notion:remote-config-server, be:src/main/kotlin/udumeoli/tripphoto/config/remote/RemoteConfigClient.kt, analytics:cmd/server/main.go]
+verified: 2026-12-02
 ---
 
 # 애널리틱스 이벤트
@@ -35,7 +35,7 @@ verified: 2026-11-22
 - referrer를 origin으로 자르는 이유는 인증 쿼리를 빼기 위해서다 (`fe:src/shared/api/google-analytics.ts`).
 - 사용자 계정 ID는 보내지 않는다. 식별자는 브라우저 익명 ID와 탭 세션 ID뿐이다 (`fe:src/shared/api/analytics.ts`).
 - 분석 이벤트에 이메일, 이름, 원본 userId, access·refresh 토큰, 원본 응답 객체, 이미지 URL을 넣지 않는다. 분석 식별자를 계정 userId와 결합하지 않는다 (notion:privacy-policy 2조)
-- 자체 분석 이벤트의 보관 기간은 발생일로부터 90일로 약속돼 있다. 분석 서버의 보관 기간을 늘리려면 방침부터 바꾼다 (notion:privacy-policy 2조. 분석 서버 설정은 확인하지 않았다)
+- 자체 분석 이벤트의 보관 기간은 발생일로부터 90일로 약속돼 있다. 분석 서버의 보관 기간을 늘리려면 방침부터 바꾼다 (notion:privacy-policy 2조, `analytics:cmd/server/main.go`). 상세는 [analytics-server](analytics-server.md)
 - 새 이벤트나 데이터를 보내는 외부 서비스를 추가하면 개인정보처리방침의 수집 이벤트 목록(2조)과 외부 서비스 표(5조)도 갱신 대상이다. 현재 방침은 코드보다 뒤처져 있다 ([Q22](../open-questions.md#q22))
 - 전송은 fire-and-forget이다. 실패·타임아웃·저장소 차단이 서비스 동작에 영향을 주면 안 된다 (fe#154).
 - 두 경로 모두 **운영 빌드에서만** 보낸다. 로컬 기록이 운영 지표에 섞이지 않게 한 것이다 (fe#175).

@@ -7,6 +7,8 @@ verified: 2026-11-20
 
 # 로그
 
+## [2026-12-02] ingest | 비공개 레포 3개(app·analytics·blog) 정리: system/app·analytics-server·blog, contract/app-bridge 추가 / infra에 개발 웹(dev.pinnned.co.kr)·dev→main 릴리스·fe#191·fe#192 반영 / 확인 필요: 앱 출시 상태·assetlinks 지문·개발 API 콜백 허용 / 버림: 개인 연락처·계정 핸들·내부 ID·요청 제한 수치·봇 판정 세부·블로그 도메인 후보
+
 ## [2026-11-20] ingest | fe#158 기획 화면 18개와 열린 질문 18건 이관
 
 ## [2026-11-20] ingest | be#32에서 확정 결정 6건(D-001~D-006), Q05 종결

@@ -57,7 +57,7 @@ verified: 2026-11-20
 
 - 길이 상한: `product/`·`contract/`·`design/`·`system/` 100줄, `index.md` 150줄.
 - `contract/` 쪽은 끝에 `## 확인 방법`(재검증 명령 또는 코드 위치).
-- ID 불변: `SPEC-nn` = `raw/figma/` 파일, `meeting:YYYY-MM-DD` = `raw/meetings/` 파일, `notion:이름` = `wiki/system/notion-sources.md` 표의 행, `Qnn` = 열린 질문, `D-nnn` = 결정. PR은 `fe#n`(mash-up-kr/Pinnned), `be#n`(mash-up-kr/udumeoli-spring).
+- ID 불변: `SPEC-nn` = `raw/figma/` 파일, `meeting:YYYY-MM-DD` = `raw/meetings/` 파일, `notion:이름` = `wiki/system/notion-sources.md` 표의 행, `Qnn` = 열린 질문, `D-nnn` = 결정. PR은 `fe#n`(mash-up-kr/Pinnned), `be#n`(mash-up-kr/udumeoli-spring). 비공개 레포는 `app:`·`analytics:`·`blog:`(Pinnned/pinnned-app·pinnned-analytics·pinnned-blog) 경로와 `app@sha7` 같은 커밋으로 적는다. 내용은 공개해도 되는 규칙·계약만 옮긴다(계정·내부 ID·보안 세부값 금지).
 - 새 쪽은 `index.md` 표에 경로·키워드와 함께 등록한다.
 
 ## 수집
