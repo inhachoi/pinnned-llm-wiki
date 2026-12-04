@@ -1,8 +1,8 @@
 ---
 status: current
 owner: fe
-sources: [fe#154, fe#166, fe#175, fe:src/shared/api/analytics.ts, fe:src/shared/api/google-analytics.ts, fe:src/shared/api/analytics-runtime.tsx, fe:src/shared/api/remote-config.ts, fe:src/shared/api/firebase.ts, fe:src/entities/travel-pot/lib/invite-tracking.ts, notion:privacy-policy, notion:remote-config-server, be:src/main/kotlin/udumeoli/tripphoto/config/remote/RemoteConfigClient.kt]
-verified: 2026-11-22
+sources: [fe#186, fe#193, fe#195, fe#154, fe#166, fe#175, fe:src/shared/api/analytics.ts, fe:src/shared/api/google-analytics.ts, fe:src/shared/api/analytics-runtime.tsx, fe:src/shared/api/remote-config.ts, fe:src/shared/api/firebase.ts, fe:src/entities/travel-pot/lib/invite-tracking.ts, notion:privacy-policy, notion:remote-config-server, be:src/main/kotlin/udumeoli/tripphoto/config/remote/RemoteConfigClient.kt]
+verified: 2026-12-04
 ---
 
 # 애널리틱스 이벤트
@@ -20,7 +20,7 @@ verified: 2026-11-22
 | `pot_created` / `pot_joined` | 팟 생성·참여 뮤테이션 성공 | — | `fe:src/entities/travel-pot/api/queries.ts` |
 | `pot_invite_shared` | 공유 시트는 공유가 끝난 뒤, 복사는 복사 시도 직후 | `method`(`share_sheet`·`copy_link`·`copy_code`), `screen`(`pot_created`·`my_pot`) | `fe:src/entities/travel-pot/lib/invite-tracking.ts` |
 | `invite_link_opened` | 초대 링크·QR로 팟 시작 화면에 들어온 순간 | — | 위와 같음 |
-| `map_viewed` | 지도에서 **지역 상세가 열릴 때** | `region` | `fe:src/pages/map-google` |
+| `map_viewed` | 지도에서 **지역 기록 바텀시트가 열릴 때** | `region` | `fe:src/widgets/travel-map-google` |
 | `travel_record_started` | 기록 플로우 마운트 (지역마다 새로 마운트) | `region` | `fe:src/features/travel-record` |
 | `travel_record_created` | 사진 등록 뮤테이션 성공 | `region` | `fe:src/entities/photo/api/queries.ts` |
 | `travel_album_viewed` | 여행 앨범 화면 마운트 | — | `fe:src/pages/travel-album` |
@@ -59,11 +59,12 @@ verified: 2026-11-22
 - Remote Config 값은 SSR과 하이드레이션에서 기본값이고, 활성화 뒤 원격 값으로 다시 렌더된다 (fe#166).
 - 미설정·조회 전·키 없음은 기본값이다. 조회가 실패하면 직전에 활성화된 값이 있으면 그 값, 없으면 기본값이다 (`fe:src/shared/api/remote-config.ts`).
 - Remote Config 조회 간격은 1시간이다. 실험 값 변경은 그 안에 반영되지 않을 수 있다 (`fe:src/shared/api/remote-config.ts`).
+- GA 로드·이벤트 전송, Clarity 녹화, 브라우저 에러 수집은 운영 주소(`www`, main 배포)에서만 동작한다. dev 배포·Vercel 미리보기·로컬은 보내지 않는다. 운영 주소 판별은 `fe:src/shared/lib/production-host`가 공유하고 Clarity만 SSR 인라인 스니펫이라 호스트명을 직접 비교한다. 이 때문에 dev에서는 Remote Config(A/B)도 초기화되지 않아 기본값이다 (fe#193, fe#195).
 - 개발 환경에서는 Analytics 없이 Remote Config만 연다. 값 확인용이며 실험 배정은 기록되지 않는다 (`fe:src/shared/api/analytics-runtime.tsx`).
 
 ## 함정
 
-- `map_viewed`는 이름과 달리 지도 화면 진입이 아니다. 지역 상세가 열릴 때다. 상세가 열려 있는 동안 같은 지역 콜백이 반복돼도 1회이고, 닫았다가 같은 지역을 다시 열면 다시 센다.
+- `map_viewed`는 이름과 달리 지도 화면 진입이 아니다. 지역 기록 바텀시트가 열릴 때다. 전에는 `pages/map-google`에서 보내려 했으나 닿지 않아 전송이 끊겼고 fe#186에서 위젯으로 옮겨 복구했다. "바텀시트가 열릴 때"는 기획에 명시가 없어 FE가 해석한 것이다 (fe#186). 상세가 열려 있는 동안 같은 지역 콜백이 반복돼도 1회이고, 닫았다가 같은 지역을 다시 열면 다시 센다.
 - `invite_link_opened`는 URL `?inviteCode=` 진입에서만 센다. 로그인·가입 후 저장된 코드로 돌아온 진입까지 세면 링크 열림이 두 번 집계된다. 의도된 동작이다 (fe#175 리뷰).
 - `invite_link_opened`는 같은 탭에서 직전에 연 코드와 같으면 다시 세지 않는다. 마지막 코드 하나만 기억한다. 세션 저장소를 못 쓰는 환경에서는 유실보다 드문 중복을 택해 중복 방지 없이 기록한다 (fe#175 리뷰).
 - 새 사용자 속성이나 가려야 할 쿼리 매개변수를 쓰면 GA4 콘솔에도 등록해야 한다. 코드만 바꾸면 반영되지 않는다 (fe#175).

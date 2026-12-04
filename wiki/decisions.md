@@ -1,8 +1,8 @@
 ---
 status: current
 owner: product
-sources: [fe#194]
-verified: 2026-12-02
+sources: [fe#188, fe#194]
+verified: 2026-12-04
 ---
 
 # 확정 결정
@@ -127,3 +127,12 @@ verified: 2026-12-02
 - 이유: 앱 설치 여부를 추측한 자동 스토어 이동 없이 앱 실행·설치·웹 참여 경로를 각각 제공한다.
 - 출처: [fe#194](https://github.com/mash-up-kr/Pinnned/pull/194)의 `wiki:` 줄·본문, `fe:src/features/invite-app-prompt/ui/InviteAppPrompt.tsx`.
 - 영향: Q24의 아이폰 초대 진입 범위를 정한다. 일반 모바일 웹 진입·Android 적용은 Q24에 남긴다. 상세 규칙은 [invite-app](product/invite-app.md)에 둔다.
+
+<a id="d-013"></a>
+
+## D-013. 웹 앱은 접속 국가로 첫 언어를 고르고 저장한 선택을 우선한다 (2026-11-29)
+
+- 결정: 첫 방문은 한국 접속 시 한국어, 해외 접속 시 영어로 표시한다. 사용자가 저장한 언어 선택이 항상 우선한다.
+- 이유: 영어 지원을 추가하면서 선택 전 기본값을 정해야 했다. 이유는 PR에 명시 없음.
+- 출처: [fe#188](https://github.com/mash-up-kr/Pinnned/pull/188)의 `wiki:` 줄·본문.
+- 영향: 상세는 [my-page](product/my-page.md)의 언어 절. 지역명을 API 이름으로 바꿨는지는 [regions](contract/regions.md)에서 확인 필요.
