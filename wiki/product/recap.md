@@ -65,3 +65,4 @@ verified: 2026-11-22
 - [Q13](../open-questions.md#q13) 기기 저장 vs 공유 시트, 이미지 비율·크기
 - [Q14](../open-questions.md#q14) 고유 지역 수와 핀 수는 같음(D-003). 5/6 경계 기준만 남음
 
+- [Q27](../open-questions.md#q27) 해외 확장 시 리캡의 해외 지역 표시(D-014)

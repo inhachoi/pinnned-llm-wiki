@@ -2,7 +2,7 @@
 status: current
 owner: ops
 sources: []
-verified: 2026-12-04
+verified: 2026-12-11
 ---
 
 # 목차
@@ -13,8 +13,8 @@ verified: 2026-12-04
 
 | 쪽 | 읽을 때 | 내용 |
 | --- | --- | --- |
-| [decisions.md](decisions.md) | 제품 동작을 바꿀 때 | 확정 결정과 이유 (D-001~D-013). 의도의 최종 근거 |
-| [open-questions.md](open-questions.md) | 정책이 불분명할 때 | 미확정·충돌 (Q01~Q26). 열린 것은 확정처럼 구현 금지 |
+| [decisions.md](decisions.md) | 제품 동작을 바꿀 때 | 확정 결정과 이유 (D-001~D-014). 의도의 최종 근거 |
+| [open-questions.md](open-questions.md) | 정책이 불분명할 때 | 미확정·충돌 (Q01~Q27). 열린 것은 확정처럼 구현 금지 |
 | [glossary.md](glossary.md) | 용어가 낯설 때 | 팟, 팟장, 초대코드, 티켓, 기록, 키워드, 핀, 슬롯, 리캡 |
 
 ## 제품 규칙
@@ -24,7 +24,7 @@ verified: 2026-12-04
 | [product/auth-onboarding.md](product/auth-onboarding.md) | `pages/landing` `pages/login-callback` `pages/signup` `features/auth` `features/onboarding` | 로그인, 회원가입, 닉네임, 아바타, 권한 팝업, 로딩 |
 | [product/invite-app.md](product/invite-app.md) | `features/invite-app-prompt` `pages/pot-join` `app/routes/i.$code` `app/routes/pot-start` | 아이폰 초대 웹, 앱 열기, 설치·업데이트, 웹 참여, 유니버설 링크, Q24 |
 | [product/pot.md](product/pot.md) | `pages/pot-start` `pages/pot-create` `pages/pot-join` `widgets/pot-dropdown` `entities/travel-pot` `pages/my-page`(팟 편집) | 팟 생성, 초대코드 6자리, 정원 6명, 티켓, 팟 전환, 팟 삭제·나가기, 팟장 |
-| [product/map.md](product/map.md) | `pages/map-google` `widgets/travel-map-google` `entities/region` | 줌 단계, 대표 키워드, 동률, 핀, 툴팁, 바텀시트, 첫 진입 가이드 |
+| [product/map.md](product/map.md) | `pages/map-google` `widgets/travel-map-google` `entities/region` | 줌 단계, 대표 키워드, 동률, 핀, 툴팁, 바텀시트, 첫 진입 가이드, 기기 뒤로가기, 오버레이 |
 | [product/record-upload.md](product/record-upload.md) | `features/travel-record` `entities/photo` | 키워드 선택, 사진 선택, 코멘트, 미리보기, 업로드 완료 |
 | [product/album.md](product/album.md) | `pages/travel-album` `pages/travel-album-region` `features/photo-gallery` | 지역 카드, 멤버 자리(슬롯), n/N명, 사진 뷰어, 수정·삭제 |
 | [product/recap.md](product/recap.md) | `features/recap` | 리캡 카드, 통계, 멤버 정렬, 저장·공유 |

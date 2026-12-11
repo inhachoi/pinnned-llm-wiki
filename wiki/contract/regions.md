@@ -53,6 +53,8 @@ verified: 2026-11-27
 - 화면 언어를 바꾸는 FE는 매 요청 헤더에 언어를 넣고, 지역명은 GeoJSON 이름 대신 API의 `name`·`regionName`을 써야 한다 (`be:docs/api-localization.md`). FE 적용 여부는 확인 필요.
 - 스키마 주석은 "regionCode는 GeoJSON `properties.code`와 같다"고 적지만 위 본문은 다르다고 적는다 ([Q25](../open-questions.md#q25)).
 
+- 국가 단위 해외 확장(D-014)의 지역 코드 체계와 세분화 시 사진 이동은 정해지지 않았다 ([Q27](../open-questions.md#q27)).
+
 ## 확인 방법
 
 ```bash

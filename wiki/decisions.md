@@ -1,8 +1,8 @@
 ---
 status: current
 owner: product
-sources: [fe#188, fe#194]
-verified: 2026-12-04
+sources: [fe#188, fe#194, meeting:2026-12-10]
+verified: 2026-12-11
 ---
 
 # 확정 결정
@@ -136,3 +136,12 @@ verified: 2026-12-04
 - 이유: 영어 지원을 추가하면서 선택 전 기본값을 정해야 했다. 이유는 PR에 명시 없음.
 - 출처: [fe#188](https://github.com/mash-up-kr/Pinnned/pull/188)의 `wiki:` 줄·본문.
 - 영향: 상세는 [my-page](product/my-page.md)의 언어 절. 지역명을 API 이름으로 바꿨는지는 [regions](contract/regions.md)에서 확인 필요.
+
+<a id="d-014"></a>
+
+## D-014. 지도 해외 확장은 국가 단위를 먼저 하고 인기 국가를 순차로 세분화한다 (2026-12-10)
+
+- 결정: 다음 스프린트의 지도 해외 확장은 국가 단위를 먼저 한다. 필요하면 인기 국가(일본 등)를 순차로 지역 세분화한다.
+- 이유: 회의록에 이유 없음.
+- 출처: meeting:2026-12-10
+- 영향: 지도·리캡·지역 코드 쪽은 아직 이 결정을 반영하지 않았다(현재 국가는 대한민국 하나, [map](product/map.md), [recap](product/recap.md)). 세분화 때 기존 사진의 지역 처리는 Q27이다.
