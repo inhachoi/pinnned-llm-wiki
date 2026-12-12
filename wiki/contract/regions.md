@@ -1,8 +1,8 @@
 ---
 status: current
 owner: be
-sources: [be#43, be:src/main/resources/db/migration/V1__init.sql, be:src/main/resources/db/migration/V7__flatten_trip_to_region_pin.sql, be:src/main/resources/graphql/schema.graphqls, be:src/main/kotlin/udumeoli/tripphoto/trip/service, fe:src/shared/api/region-codes.ts]
-verified: 2026-11-27
+sources: [be#43, be:src/main/resources/db/migration/V1__init.sql, be:src/main/resources/db/migration/V7__flatten_trip_to_region_pin.sql, be:src/main/resources/graphql/schema.graphqls, be:src/main/kotlin/udumeoli/tripphoto/trip/service, fe:src/shared/api/region-codes.ts, fe#207, fe#209, be#49]
+verified: 2026-12-12
 ---
 
 # 지역 코드 계약
@@ -37,11 +37,11 @@ verified: 2026-11-27
 
 ## 함정
 
-- 세종은 코드가 둘이다: `29`(metro, 세종특별자치시)와 `29010`(city, 세종시). 둘은 서로 다른 핀이 된다. FE 매핑 표는 이름으로 둘을 구분한다.
+- 세종은 코드가 둘이다: `29`(metro, 세종특별자치시)와 `29010`(city, 세종시). 같은 땅이라 지도는 `29` 하나만 쓴다(D-016, fe#209). 새 기록은 `29`로만 만들어지고, 기존 `29010` 기록은 BE 이전(be#49) 전까지 FE 표가 세종특별자치시로 보여 준다 (`REGION_NAME_BY_CODE["29010"]`).
 - 고성군은 강원 `32400`과 경남 `38340` 두 곳이다. FE 지도가 지역을 이름으로만 식별하는 동안은 강원으로 고정된다 (`fe:src/shared/api/region-codes.ts` 주석).
 - 광역시 소속 군(기장·달성·강화·옹진·울주)은 5자리가 따로 있어, 같은 광역시 안에서 `21`(부산)과 `21310`(기장군)이 별개 핀으로 공존할 수 있다.
 - `provinces` 칸은 기록된 코드의 **앞 2자리**로 묶는다 (`32030` → `32`). 그래서 지역 테이블에 없는 도 코드(`31`~`39`)가 이 응답에만 나온다. 코드가 접두사 계층이라는 전제에 기대므로, 접두사가 시·도와 다른 코드를 시딩하면 집계가 깨진다.
-- FE 매핑 표(`REGION_CODE_BY_NAME`)는 자동 생성 데이터다. 손으로 고치지 않는다. 지역 테이블이 바뀌면 BE 마이그레이션과 FE 표를 같이 바꿔야 한다.
+- FE 매핑 표(`REGION_CODE_BY_NAME`)는 자동 생성 데이터다(생성 스크립트는 레포에 없다). 지역 테이블이 바뀌면 BE 마이그레이션과 FE 표를 같이 바꿔야 한다. 예외: 세종 `29010` 표시 매핑(D-016)은 be#49 이전 뒤 지운다.
 - 스키마 주석은 "광역시·도 2자리"라고 적지만 테이블에 도 코드는 없다. `createTrip`에 `"32"`를 보내면 `REGION_NOT_FOUND`다.
 
 ## 지역명 언어 (be#43)
@@ -52,6 +52,8 @@ verified: 2026-11-27
 - 사용자가 쓴 팟 이름·닉네임·코멘트·피드백은 번역하지 않는다.
 - 화면 언어를 바꾸는 FE는 매 요청 헤더에 언어를 넣고, 지역명은 GeoJSON 이름 대신 API의 `name`·`regionName`을 써야 한다 (`be:docs/api-localization.md`). FE 적용 여부는 확인 필요.
 - 스키마 주석은 "regionCode는 GeoJSON `properties.code`와 같다"고 적지만 위 본문은 다르다고 적는다 ([Q25](../open-questions.md#q25)).
+
+- 도(`31`~`39`)는 지역 테이블에 없어 영문명이 오지 않는다. 지도·리캡의 도 뱃지 영문 약칭은 FE 표(`formatProvinceBadgeName`)가 맡는다 (fe#207).
 
 - 국가 단위 해외 확장(D-014)의 지역 코드 체계와 세분화 시 사진 이동은 정해지지 않았다 ([Q27](../open-questions.md#q27)).
 
