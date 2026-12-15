@@ -38,7 +38,7 @@ BE에서 제품 동작(`tripphoto/trip` `tripphoto/party` `tripphoto/user`)을 �
 | --- | --- | --- | --- |
 | [contract/auth.md](contract/auth.md) | `shared/api/auth-fetch.ts` `shared/api/token-*.ts` `features/auth` | `tripphoto/auth` `docs/authentication.md` | 토큰 수명, refresh 1회용, 200 vs 401, 강제 로그아웃, 로그인 코드 교환 |
 | [contract/errors.md](contract/errors.md) | `shared/api/client.ts` `shared/api/error-reporter` | `common/graphql` `schema.graphqls` | GraphQL 에러 코드, UNAUTHENTICATED, FORBIDDEN, PARTY_FULL, 스키마에만 있는 코드 |
-| [contract/regions.md](contract/regions.md) | `entities/region` | `tripphoto/region` `db/migration` | regionCode, 2자리·5자리, 광역시, 세종, REGION_NOT_FOUND |
+| [contract/regions.md](contract/regions.md) · [FE 연동 가이드](https://github.com/mash-up-kr/udumeoli-spring/blob/main/docs/frontend-travel-depth-api.md) | `entities/region` `pages/travel-album` `pages/travel-album-region` | `tripphoto/region` `tripphoto/trip` `docs/frontend-travel-depth-api.md` `db/migration` | regionCode, 국가·지역 depth, partyVisitedCountries, partyVisitedRegions, defaultCountryCode, 광역시, 세종, REGION_NOT_FOUND |
 | [contract/images.md](contract/images.md) | `entities/photo/api` | `tripphoto/image` `StorageProperties.kt` | 업로드 URL, 암호화 헤더, 썸네일, contentType |
 
 ## 시스템·디자인

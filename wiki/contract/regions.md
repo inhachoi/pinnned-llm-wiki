@@ -57,6 +57,14 @@ verified: 2026-12-12
 
 - 국가 단위 해외 확장(D-014)의 지역 코드 체계와 세분화 시 사진 이동은 정해지지 않았다 ([Q27](../open-questions.md#q27)).
 
+<a id="travel-depth-guide"></a>
+
+## 여행 국가·지역 연동 가이드
+
+- FE의 국가 목록 → 선택 국가의 지역 목록 → 지역 상세 연동은 [백엔드 FE 가이드](https://github.com/mash-up-kr/udumeoli-spring/blob/main/docs/frontend-travel-depth-api.md)를 찾는다. 링크는 브랜치명이 아닌 `main` 머지 후 경로로 고정한다 (`be:docs/frontend-travel-depth-api.md`).
+- 이 링크는 문서 탐색 경로이며, 국가 API의 운영 적용을 뜻하지 않는다. 파일이 `main`에 추가된 뒤 가이드·스키마를 함께 읽고, 실제 사용 전 기능의 머지·배포 여부를 확인한다 (`be:docs/frontend-travel-depth-api.md`, `be:src/main/resources/graphql/schema.graphqls`).
+- 국가 확장 정책의 근거는 D-014, 세분화 시 기존 기록 처리의 위키 질문은 Q27을 함께 확인한다. 링크 추가만으로 확정 결정·질문 상태를 변경하지 않는다 (D-014, Q27).
+
 ## 확인 방법
 
 ```bash
