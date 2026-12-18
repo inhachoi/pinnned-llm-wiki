@@ -1,8 +1,8 @@
 ---
 status: current
 owner: be
-sources: [be#43, be:src/main/resources/db/migration/V1__init.sql, be:src/main/resources/db/migration/V7__flatten_trip_to_region_pin.sql, be:src/main/resources/graphql/schema.graphqls, be:src/main/kotlin/udumeoli/tripphoto/trip/service, fe:src/shared/api/region-codes.ts, fe#207, fe#209, be#49]
-verified: 2026-12-12
+sources: [be#43, be:src/main/resources/db/migration/V1__init.sql, be:src/main/resources/db/migration/V7__flatten_trip_to_region_pin.sql, be:src/main/resources/graphql/schema.graphqls, be:src/main/kotlin/udumeoli/tripphoto/trip/service, fe:src/shared/api/region-codes.ts, fe#207, fe#209, be#49, be#50]
+verified: 2026-12-18
 ---
 
 # 지역 코드 계약
@@ -55,7 +55,17 @@ verified: 2026-12-12
 
 - 도(`31`~`39`)는 지역 테이블에 없어 영문명이 오지 않는다. 지도·리캡의 도 뱃지 영문 약칭은 FE 표(`formatProvinceBadgeName`)가 맡는다 (fe#207).
 
-- 국가 단위 해외 확장(D-014)의 지역 코드 체계와 세분화 시 사진 이동은 정해지지 않았다 ([Q27](../open-questions.md#q27)).
+## 국가 계층·기본 국가 (be#50)
+
+- 국가·도시 계층(V13)과 사용자 기본 국가(V14)가 들어갔다. 국가 코드는 `KR`·`JP` 같은 문자열이고, 한국 지역 코드는 그대로다 (be#50, `be:docs/frontend-travel-depth-api.md`).
+- `partyTrips`·`partyMapOverview`·`partyTripStats`·`partyVisitedRegions`·`regions`는 `countryCode`를 받는다. 생략·`null`이면 사용자 `defaultCountryCode`를 쓴다. 기존 사용자와 신규 가입자의 초기값은 `KR`이다 (be#50, schema.graphqls).
+- 목록에서 고른 국가는 반드시 명시해서 보낸다. 기본 국가가 `KR`인 사용자가 일본 카드에서 생략하면 한국 지역이 조회된다 (be#50).
+- `partyVisitedCountries(partyId)`는 팟의 방문 국가 카드 목록이다. 기본 국가로 거르지 않고, 신규 등록용 전 세계 국가 목록이 아니다 (be#50).
+- `partyTripInRegion`은 `regionCode`로 직접 조회하며 국가를 적용하지 않는다 (be#50).
+- 국가 단위 해외 기록은 `createTrip`에 `regionCode: "JP"`처럼 국가 코드로 만든다. `KR`은 집계 루트라 국가 단위 기록을 만들 수 없다. `regions(countryCode: "JP")`가 빈 배열이어도 등록은 된다 (be#50 문서, 코드 확인 필요).
+- 기본 국가는 `updateProfile(input: {nickname, defaultCountryCode})`로 바꾼다. `nickname`은 필수이고, `defaultCountryCode`를 생략하면 유지한다. 도시 코드는 거부한다. 바꿔도 기록·사진은 옮겨지지 않는다 (be#50, schema.graphqls).
+- 세분화로 도시가 생겨도 기존 국가 단위 기록은 도시로 자동 이동하지 않고 국가 카드와 도시 카드가 함께 올 수 있다 (be#50 문서). 제품 결정이 아니라 BE 동작이며 [Q27](../open-questions.md#q27)은 열려 있다.
+- FE의 적용 여부는 확인 필요. 국가 코드 체계(`KR` 외 코드)의 제품 확정도 없다 (D-014).
 
 ## 확인 방법
 
@@ -65,6 +75,8 @@ gh api repos/mash-up-kr/udumeoli-spring/contents/src/main/resources/db/migration
   | base64 -d | grep "INSERT INTO region" \
   | sed -E "s/.*VALUES \('([0-9]+)', '([^']+)', '[^']+', '([a-z]+)'.*/\1 \2 \3/" \
   | awk '{print length($1), $3}' | sort | uniq -c
+# 국가 계층 필드(defaultCountryCode, countryCode 인자, partyVisitedCountries)
+gh api repos/mash-up-kr/udumeoli-spring/contents/src/main/resources/graphql/schema.graphqls --jq .content | base64 -d | grep -n "defaultCountryCode\|countryCode\|partyVisitedCountries"
 # 스키마의 regionCode 설명
 gh api repos/mash-up-kr/udumeoli-spring/contents/src/main/resources/graphql/schema.graphqls --jq .content | base64 -d | grep -n -i regionCode
 ```
