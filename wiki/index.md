@@ -2,7 +2,7 @@
 status: current
 owner: ops
 sources: []
-verified: 2026-12-11
+verified: 2026-12-19
 ---
 
 # 목차
@@ -39,6 +39,7 @@ BE에서 제품 동작(`tripphoto/trip` `tripphoto/party` `tripphoto/user`)을 �
 | [contract/auth.md](contract/auth.md) | `shared/api/auth-fetch.ts` `shared/api/token-*.ts` `features/auth` | `tripphoto/auth` `docs/authentication.md` | 토큰 수명, refresh 1회용, 200 vs 401, 강제 로그아웃, 로그인 코드 교환 |
 | [contract/errors.md](contract/errors.md) | `shared/api/client.ts` `shared/api/error-reporter` | `common/graphql` `schema.graphqls` | GraphQL 에러 코드, UNAUTHENTICATED, FORBIDDEN, PARTY_FULL, 스키마에만 있는 코드 |
 | [contract/regions.md](contract/regions.md) · [FE 연동 가이드](https://github.com/mash-up-kr/udumeoli-spring/blob/main/docs/frontend-travel-depth-api.md) | `entities/region` `pages/travel-album` `pages/travel-album-region` | `tripphoto/region` `tripphoto/trip` `docs/frontend-travel-depth-api.md` `db/migration` | regionCode, 2자리·5자리, 국가·지역 depth, countryCode, 기본 국가, defaultCountryCode, partyVisitedCountries, partyVisitedRegions, 광역시, 세종, REGION_NOT_FOUND |
+| [contract/app-bridge.md](contract/app-bridge.md) | `features/auth` `shared/api/token-storage.ts` `shared/lib/app-login.ts` `entities/travel-pot/lib/pending-invite.ts` `navigator.share` 호출부 | `tripphoto/auth` (네이티브 로그인 API) | 앱 네이티브 로그인, 저장소 키, PinnnedHaptics, PinnnedNotifications, 공유 브리지, 푸시 토큰 |
 | [contract/images.md](contract/images.md) | `entities/photo/api` | `tripphoto/image` `StorageProperties.kt` | 업로드 URL, 암호화 헤더, 썸네일, contentType |
 
 ## 시스템·디자인
@@ -47,9 +48,11 @@ BE에서 제품 동작(`tripphoto/trip` `tripphoto/party` `tripphoto/user`)을 �
 | --- | --- | --- |
 | [system/error-pipeline.md](system/error-pipeline.md) | `shared/api/error-reporter` `shared/server` `.github/weekly-triage` | 에러 수집 → 노션 QA → 주간 트리아지 → 머지 후 정리 |
 | [system/analytics.md](system/analytics.md) | `shared/api/analytics*.ts` `shared/api/google-analytics.ts` `shared/api/remote-config.ts` `entities/travel-pot/lib/invite-tracking.ts` `trackEvent` 호출부 | 이벤트 이름·시점, GA4, signup_completed, 초대 공유·열림, app_platform, 초대코드 미전송, Firebase, Remote Config, A/B 테스트 |
+| [system/analytics-server.md](system/analytics-server.md) | `shared/api/analytics.ts` payload를 바꿀 때, 이벤트 이름·GA4 설정을 바꿀 때 | 분석 서버 수집 계약, 모르는 필드 400, metadata, 집계 이벤트 목록, GA4 동기화 지연 |
+| [system/app.md](system/app.md) | 초대 링크·`/pot-start`·`/pot-join`·`/i/`, `.well-known`, safe area, 외부 링크, UA `PinnnedApp`을 바꿀 때 | 앱 WebView 구조, 딥링크, AASA·assetlinks, 앱 재배포 조건, 심사 함정 |
+| [system/blog.md](system/blog.md) | 블로그·브랜드 자산을 바꿀 때 | Astro 블로그, 글 규칙, 릴리스 절차, 미배포 |
 | [system/notion-sources.md](system/notion-sources.md) | 노션 문서를 근거로 쓰려 할 때 | 근거로 쓰는 쪽, 이유만 참고하는 쪽, 낡은 API 가이드, `notion:` ID |
-| [system/infra.md](system/infra.md) | 배포·호스팅·봇·dev 브랜치 | FE·BE·썸네일·봇이 도는 곳, dev 환경, 릴리스 PR |
-| [system/app.md](system/app.md) | 앱 WebView·딥링크·로그인 복귀·앱 설치 연결을 바꿀 때 | 앱 레포, 운영 웹, 스킴, User-Agent, App Store, 지원 버전, Android 출시 확인 |
+| [system/infra.md](system/infra.md) | 배포·호스팅·봇·브랜치 | 운영·개발 웹, 앱, 분석 서버, 블로그, API·썸네일이 도는 곳, dev 브랜치, dev→main 릴리스 PR, 봇 |
 | [design/figma-baseline.md](design/figma-baseline.md) | Figma URL을 받았을 때 | 최종 페이지 하나만 기준, 영역별 노드, 미수집 패널, 레거시 디자인 시스템 |
 | [log.md](log.md) | 위키를 갱신할 때 | 수집·수정 기록 |
 
