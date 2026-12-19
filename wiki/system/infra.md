@@ -2,7 +2,7 @@
 status: draft
 owner: ops
 sources: [fe:.github/workflows/deploy.yml, fe:.github/workflows/deploy-dev.yml, fe:.github/workflows/release-pr.yml, fe:vite.config.ts, fe#191, fe#192, app:README.md, analytics:README.md, blog:README.md, be:.github/workflows/deploy.yml, be:docker-compose.yml, be:infra/terraform/README.md, be:src/main/resources/application-dev.yml, thumbnail:.github/workflows/deploy.yml, notion:be-infra-guide]
-verified: 2026-12-02
+verified: 2026-12-04
 ---
 
 # 인프라 배치
@@ -14,7 +14,7 @@ verified: 2026-12-02
 | 조각 | 어디서 | 배포 방식 | 근거 |
 | --- | --- | --- | --- |
 | 웹 앱 운영 (SSR 포함) | Vercel, `www.pinnned.co.kr` | FE 레포 `main` push → GitHub Actions가 빌드 후 운영 배포 | `fe:.github/workflows/deploy.yml` |
-| 웹 앱 개발 | Vercel 미리보기 배포, `dev.pinnned.co.kr` → 개발 API 서버 | FE 레포 `dev` push → 미리보기 빌드 후 dev 도메인에 alias | `fe:.github/workflows/deploy-dev.yml`, fe#191 |
+| 웹 앱 개발 | Vercel 미리보기 배포, `dev.pinnned.co.kr` → 개발 API 서버 | FE 레포 `dev` push → 미리보기 빌드 후 dev 도메인에 alias. 응답에 `X-Robots-Tag: noindex` | `fe:.github/workflows/deploy-dev.yml`, `fe:vercel.json`, fe#191 |
 | 앱 (iOS·Android) | EAS 빌드 → 스토어 (출시 상태 확인 필요) | 웹을 WebView로 띄움. 웹만 바뀌면 재배포 없음 | [app](app.md) |
 | 분석 서버 | Railway 단일 인스턴스 + 영속 볼륨 | 분석 레포 `main` | [analytics-server](analytics-server.md) |
 | 블로그 | 미정 (정적 사이트) | 배포 절차 없음 | [blog](blog.md) |
@@ -24,6 +24,14 @@ verified: 2026-12-02
 | 이미지 저장소 | OCI Object Storage (S3 호환 API로 접근) | — | `be:src/main/kotlin/udumeoli/tripphoto/config/StorageProperties.kt` |
 | 썸네일 서비스 | OCI 컴퓨트 VM (API 서버와 다른 VM), systemd 서비스 | thumbnail 레포 `main` push → Go 바이너리를 SSH로 전송·재시작 | `thumbnail:.github/workflows/deploy.yml`, `be:infra/terraform/README.md` |
 | 에러 기록 | 노션 QA 데이터베이스 | — | [error-pipeline.md](error-pipeline.md) |
+
+## 브랜치·환경 (fe#191, fe#192)
+
+- FE 브랜치 흐름: feature → `dev`(개발 서버 배포) → 매주 월요일 릴리스 PR(`dev`→`main`, 자동 생성·병합은 사람) → `main`(운영 배포). 급한 수정만 `main`에 직행하고 `dev`에 다시 병합한다. 앱이 WebView라 `main` 병합이 곧 앱 반영이기 때문이다.
+- 릴리스 PR과 `main`→`dev` 동기화 PR은 반드시 merge commit으로 병합한다. squash·rebase는 이미 반영된 커밋이 다음 릴리스 PR에 계속 다시 잡힌다.
+- 로컬·dev 프록시의 백엔드 주소는 `VITE_API_BASE_URL`을 따르고, 미설정이면 운영 서버다.
+- GA·Clarity·에러 수집은 dev에서 꺼진다 ([analytics.md](analytics.md)).
+- dev용 BE 준비(콜백 허용 목록·CORS·`FRONTEND_LOGIN_CALLBACK_URL`)는 fe#191 본문의 병합 후 할 일일 뿐 완료 여부는 확인 필요.
 
 ## 요청 경로
 
@@ -39,14 +47,13 @@ verified: 2026-12-02
 - API 서버가 1대라는 전제에 기대는 코드가 있다 (메모리 캐시 기반 교환 코드·시도 제한). 서버를 늘리려면 이 둘부터 옮겨야 한다.
 - FE 빌드는 CI에서 Vercel 프리셋을 명시해야 한다. 빠지면 SSR 함수가 만들어지지 않아 404가 난다.
 - 프록시 대상 API 주소는 빌드 시점의 `VITE_API_BASE_URL`로 정해지고, 없으면 운영 API 서버다. API 도메인이 바뀌면 FE를 다시 배포해야 한다 (`fe:vite.config.ts`, fe#191).
-- 브랜치는 `dev`에서 따고 `dev`로 병합한다. 운영 반영은 매주 열리는 `dev → main` 릴리스 PR을 merge commit으로 병합할 때다. squash하면 다음 릴리스에 이미 나간 커밋이 다시 잡힌다 (`fe:.github/workflows/release-pr.yml`, fe#192).
 - 개발 웹 도메인은 배포 워크플로가 `vercel alias set`으로 매번 연결한다. 개발 API 주소는 Vercel Preview 환경변수에서 온다 (`fe:.github/workflows/deploy-dev.yml`).
-- 개발 웹은 검색에서 빠지도록 `X-Robots-Tag: noindex`를 붙인다 (`fe:vercel.json`).
 - 개발 웹 로그인은 개발 API 서버의 프론트 콜백 허용 목록에 개발 웹 주소가 있어야 한다. 없으면 `FRONTEND_LOGIN_CALLBACK_URL`로 돌아가고, 이 값의 기본값은 운영 웹이다 (`be:src/main/kotlin/udumeoli/tripphoto/auth/web/FrontendCallbackOverrideFilter.kt`, `be:src/main/resources/application-dev.yml`).
 - API 서버는 네이티브 이미지로 배포한다. 인프라 가이드는 VM 메모리가 작아 메모리 부족이 흔하다고 적지만 네이티브를 고른 이유를 명시하지 않는다 — 확인 필요 (notion:be-infra-guide)
 - JVM에서는 되는데 네이티브 이미지에서만 클래스 조회·리플렉션 에러가 나면 네이티브 힌트 등록이 빠진 것이다. 로컬 테스트 통과가 배포 성공을 보장하지 않는다 (`be:src/main/kotlin/udumeoli/tripphoto/config/ApplicationNativeHints.kt`)
 - 비밀값은 API 서버 VM의 환경 파일과 각 레포의 GitHub Actions 시크릿, Vercel 환경변수에만 있다. 레포에는 이름만 있다.
 - API 서버 배포 후 헬스체크는 `/actuator/health`다.
+- 서비스 워커는 캐시된 `/splash.mp4`에 범위 요청(`Range`)이 오면 206으로 잘라 줘야 한다. 전체를 200으로 돌려주면 iOS Safari에서 영상이 끝까지 재생되지 않아 영상 뒷부분의 첫 화면 로고가 안 보였다. `cache.put`은 206을 거부하므로 캐시에는 200만 넣는다. 실기기 재확인 필요 (fe#204, fe#205 `fe:public/sw.js`).
 
 ## 자동화·봇
 
