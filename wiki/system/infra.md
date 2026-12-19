@@ -49,6 +49,7 @@ verified: 2026-12-04
 - JVM에서는 되는데 네이티브 이미지에서만 클래스 조회·리플렉션 에러가 나면 네이티브 힌트 등록이 빠진 것이다. 로컬 테스트 통과가 배포 성공을 보장하지 않는다 (`be:src/main/kotlin/udumeoli/tripphoto/config/ApplicationNativeHints.kt`)
 - 비밀값은 API 서버 VM의 환경 파일과 각 레포의 GitHub Actions 시크릿, Vercel 환경변수에만 있다. 레포에는 이름만 있다.
 - API 서버 배포 후 헬스체크는 `/actuator/health`다.
+- 서비스 워커는 캐시된 `/splash.mp4`에 범위 요청(`Range`)이 오면 206으로 잘라 줘야 한다. 전체를 200으로 돌려주면 iOS Safari에서 영상이 끝까지 재생되지 않아 영상 뒷부분의 첫 화면 로고가 안 보였다. `cache.put`은 206을 거부하므로 캐시에는 200만 넣는다. 실기기 재확인 필요 (fe#204, fe#205 `fe:public/sw.js`).
 
 ## 자동화·봇
 

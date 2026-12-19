@@ -54,6 +54,7 @@ verified: 2026-11-22
 - `/stream/...` 경로가 어느 프로세스로 라우팅되는지는 서버의 nginx 설정에 있고 레포에 없다 — 확인 필요 ([infra.md](../system/infra.md)).
 - 스토리지 버킷의 CORS·공개 설정, 운영 `upload-url-ttl` 재정의 여부는 레포에서 확인되지 않는다 — 확인 필요.
 - 원본 크기 상한: `application.yml`에 `max-upload-size: 10MB`가 있으나 presigned PUT에 강제되는지는 확인 필요.
+- 안드로이드 앱 WebView 일부 기기에서 `File`을 PUT 본문으로 그대로 넘기면 `TypeError: Failed to fetch`로 실패했다(노션 QA 47건). 원인은 추정이며(`content://` 파일), FE는 `arrayBuffer()`로 읽어 보낸다. 실기기 재확인 필요 (fe#204, fe#205).
 - PUT에 `Authorization` 헤더를 붙이지 않는다. 발급된 URL에 인증이 들어 있다. 본문은 FormData가 아니라 파일 바이너리 그대로다 (notion:auth-guide. 헤더를 붙였을 때의 스토리지 동작은 확인하지 않았다).
 
 ## 확인 방법

@@ -1,8 +1,8 @@
 ---
 status: current
 owner: be
-sources: [be#50, be#43, be:src/main/resources/db/migration/V1__init.sql, be:src/main/resources/db/migration/V7__flatten_trip_to_region_pin.sql, be:src/main/resources/graphql/schema.graphqls, be:src/main/kotlin/udumeoli/tripphoto/trip/service, fe:src/shared/api/region-codes.ts, fe#207, fe#209, be#49]
-verified: 2026-12-15
+sources: [be#43, be:src/main/resources/db/migration/V1__init.sql, be:src/main/resources/db/migration/V7__flatten_trip_to_region_pin.sql, be:src/main/resources/graphql/schema.graphqls, be:src/main/kotlin/udumeoli/tripphoto/trip/service, fe:src/shared/api/region-codes.ts, fe#207, fe#209, be#49, be#50, be:docs/frontend-travel-depth-api.md]
+verified: 2026-12-19
 ---
 
 # 지역 코드 계약
@@ -55,23 +55,24 @@ verified: 2026-12-15
 
 - 도(`31`~`39`)는 지역 테이블에 없어 영문명이 오지 않는다. 지도·리캡의 도 뱃지 영문 약칭은 FE 표(`formatProvinceBadgeName`)가 맡는다 (fe#207).
 
-- 국가 단위 해외 확장(D-014)의 BE 조회 구현은 be#50에 반영됐다. 기존 국가 기록은 국가에 유지하며, FE 안내·리캡 정책은 [Q27](../open-questions.md#q27)을 함께 확인한다.
-
 <a id="travel-depth-guide"></a>
 
-## FE 국가·지역 API 연동 (be#50)
+## 국가 계층·기본 국가와 FE 연동 (be#50)
 
-앨범 탐색 depth마다 아래 조회를 사용한다. 지도 줌 단계와는 별개다 ([FE 연동 가이드](https://github.com/mash-up-kr/udumeoli-spring/blob/main/docs/frontend-travel-depth-api.md)).
+앨범 탐색 depth마다 아래 조회를 쓴다. 지도 줌 단계와는 별개다 ([FE 연동 가이드](https://github.com/mash-up-kr/udumeoli-spring/blob/main/docs/frontend-travel-depth-api.md)).
 
 | 화면 | API | 전달값 |
 | --- | --- | --- |
-| 여행 국가 목록 | `partyVisitedCountries` | `partyId`; 기본 국가와 무관한 팟 전체 방문 국가 |
+| 여행 국가 목록 | `partyVisitedCountries` | `partyId`; 기본 국가와 무관한 팟 전체 방문 국가. 신규 등록용 전 세계 국가 목록이 아니다 |
 | 선택 국가의 여행 지역 목록 | `partyVisitedRegions` | `partyId`, 선택한 `countryCode` |
-| 지역 상세 | `partyTripInRegion` | `partyId`, 카드에서 받은 `regionCode` 그대로 |
-| 등록할 하위 지역 선택 | `regions` | `countryCode`; 기록 유무와 무관한 사전 |
+| 지역 상세 | `partyTripInRegion` | `partyId`, 카드에서 받은 `regionCode` 그대로. 국가를 적용하지 않는다 |
+| 등록할 하위 지역 선택 | `regions` | `countryCode`; 기록 유무와 무관한 사전. 해외가 빈 배열이어도 국가 단위 등록은 된다 |
 
-- 국가 선택 후에는 `countryCode`를 명시한다. 생략·null이면 `me.defaultCountryCode`를 사용하며 기존 사용자 초기값은 KR이다. 지도·통계도 같은 국가를 전달한다 (be#50).
-- 국가 단위 해외 기록의 지역 코드는 국가 코드일 수 있다. 카드 사진·인원수·기록 상태·캐시·수정 예시는 위 FE 가이드를 따른다. FE 적용·운영 배포 완료를 의미하지 않는다 (be#50).
+- `partyVisitedRegions`·`regions`·`partyTrips`·`partyMapOverview`·`partyTripStats`는 `countryCode`를 생략하거나 `null`이면 사용자 `defaultCountryCode`를 쓴다. 기존 사용자와 신규 가입자의 초기값은 `KR`이다 (be#50, schema.graphqls).
+- 국가를 고른 뒤에는 `countryCode`를 반드시 명시하고 지도·통계에도 같은 국가를 보낸다. 기본 국가가 `KR`인 사용자가 일본 카드에서 생략하면 한국 지역이 조회된다 (be#50).
+- 기본 국가는 `updateProfile(input: {nickname, defaultCountryCode})`로 바꾼다. `nickname`은 필수이고, `defaultCountryCode`를 생략하면 유지한다. 도시 코드는 거부한다. 바꿔도 기록·사진은 옮겨지지 않는다 (be#50, schema.graphqls).
+- 세분화로 도시가 생겨도 기존 국가 단위 기록은 도시로 자동 이동하지 않고 국가 카드와 도시 카드가 함께 올 수 있다 (be#50 문서). 제품 결정이 아니라 BE 동작이며 [Q27](../open-questions.md#q27)은 열려 있다.
+- 카드 사진·인원수·기록 상태·캐시·수정 예시는 위 FE 가이드를 따른다. FE 적용 여부는 확인 필요. 국가 코드 체계(`KR` 외 코드)의 제품 확정도 없다 (D-014).
 
 ## 확인 방법
 
@@ -81,6 +82,8 @@ gh api repos/mash-up-kr/udumeoli-spring/contents/src/main/resources/db/migration
   | base64 -d | grep "INSERT INTO region" \
   | sed -E "s/.*VALUES \('([0-9]+)', '([^']+)', '[^']+', '([a-z]+)'.*/\1 \2 \3/" \
   | awk '{print length($1), $3}' | sort | uniq -c
+# 국가 계층 필드(defaultCountryCode, countryCode 인자, partyVisitedCountries)
+gh api repos/mash-up-kr/udumeoli-spring/contents/src/main/resources/graphql/schema.graphqls --jq .content | base64 -d | grep -n "defaultCountryCode\|countryCode\|partyVisitedCountries"
 # 스키마의 regionCode 설명
 gh api repos/mash-up-kr/udumeoli-spring/contents/src/main/resources/graphql/schema.graphqls --jq .content | base64 -d | grep -n -i regionCode
 ```
