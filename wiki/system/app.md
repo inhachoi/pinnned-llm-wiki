@@ -1,7 +1,7 @@
 ---
 status: current
 owner: fe
-sources: [app:README.md, app:App.tsx, fe#194, app:app.json, app:eas.json, app:src/url-policy.ts, app:docs/deeplink.md, app:docs/deploy.md, app:docs/app-store.md, app:docs/store-listing.md, app:docs/qa-checklist.md, app:TODO.md, app:app.config.ts, app:src/native-login.ts, app@496a0a8, app@7e5034d, fe:public/.well-known/apple-app-site-association, fe:vercel.json, fe#193, fe#195]
+sources: [app:README.md, app:App.tsx, fe#194, app:app.json, app:eas.json, app:src/url-policy.ts, app:docs/deeplink.md, app:docs/deploy.md, app:docs/app-store.md, app:docs/store-listing.md, app:docs/qa-checklist.md, app:TODO.md, app:app.config.ts, app:src/native-login.ts, app@496a0a8, app@7e5034d, fe:public/.well-known/apple-app-site-association, fe:vercel.json, fe#193, fe#195, fe#223]
 verified: 2026-12-02
 ---
 
@@ -21,6 +21,7 @@ verified: 2026-12-02
 
 ## 웹이 지켜야 할 앱 전제
 
+- 상단 상태바 여백은 iOS·Android 모두 앱이 띄운다. 웹이 `env(safe-area-inset-top)`으로 또 띄우면 두 배가 될 수 있다. Galaxy S26 앱에서 상태바 높이만큼 여백이 남아 드러났다(기기 값은 재지 않고 스크린샷으로 추정). 웹은 앱(`PinnnedApp`)에서 `--safe-top`을 0으로 둔다 (fe#223, `app:App.tsx`, `fe:src/app/styles.css`, 판별은 `fe:src/app/routes/__root.tsx`).
 - iOS 하단 safe area는 웹이 `env(safe-area-inset-bottom)`로 직접 처리한다. Android 하단만 앱이 띄운다 (`app:App.tsx`).
 - WebView는 `textZoom=100`이고 웹은 `user-scalable=no` 전제다. 시스템 글꼴 크기가 레이아웃을 깨지 않게 하려는 것이다 (`app:App.tsx`).
 - 랜딩 영상(muted autoplay)이 인라인 재생되도록 앱이 설정해 둔다 (`app:App.tsx`).
