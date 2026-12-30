@@ -1,7 +1,7 @@
 ---
 status: current
 owner: be
-sources: [be#43, be:src/main/resources/db/migration/V1__init.sql, be:src/main/resources/db/migration/V7__flatten_trip_to_region_pin.sql, be:src/main/resources/graphql/schema.graphqls, be:src/main/kotlin/udumeoli/tripphoto/trip/service, fe:src/shared/api/region-codes.ts, fe#207, fe#209, be#49, be#50, be:docs/frontend-travel-depth-api.md]
+sources: [be#43, be:src/main/resources/db/migration/V1__init.sql, be:src/main/resources/db/migration/V7__flatten_trip_to_region_pin.sql, be:src/main/resources/graphql/schema.graphqls, be:src/main/kotlin/udumeoli/tripphoto/trip/service, fe:src/shared/api/region-codes.ts, fe#207, fe#209, be#49, be#50, fe#221, be:docs/frontend-travel-depth-api.md]
 verified: 2026-12-19
 ---
 
@@ -72,7 +72,7 @@ verified: 2026-12-19
 - 국가를 고른 뒤에는 `countryCode`를 반드시 명시하고 지도·통계에도 같은 국가를 보낸다. 기본 국가가 `KR`인 사용자가 일본 카드에서 생략하면 한국 지역이 조회된다 (be#50).
 - 기본 국가는 `updateProfile(input: {nickname, defaultCountryCode})`로 바꾼다. `nickname`은 필수이고, `defaultCountryCode`를 생략하면 유지한다. 도시 코드는 거부한다. 바꿔도 기록·사진은 옮겨지지 않는다 (be#50, schema.graphqls).
 - 세분화로 도시가 생겨도 기존 국가 단위 기록은 도시로 자동 이동하지 않고 국가 카드와 도시 카드가 함께 올 수 있다 (be#50 문서). 제품 결정이 아니라 BE 동작이며 [Q27](../open-questions.md#q27)은 열려 있다.
-- 카드 사진·인원수·기록 상태·캐시·수정 예시는 위 FE 가이드를 따른다. FE 적용 여부는 확인 필요. 국가 코드 체계(`KR` 외 코드)의 제품 확정도 없다 (D-014).
+- 카드 사진·인원수·기록 상태·캐시·수정 예시는 위 FE 가이드를 따른다. FE는 `partyTrips`·`partyMapOverview`에 국내는 `KR`을 명시하고, 해외는 방문한 국가만 요청 한 번으로 묶어 받는다 (fe#221). 국가 세분화 뒤의 코드 체계는 제품 확정이 없다 (D-014).
 
 ## 확인 방법
 

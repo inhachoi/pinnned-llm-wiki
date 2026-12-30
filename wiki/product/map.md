@@ -1,8 +1,8 @@
 ---
 status: current
 owner: product
-sources: [fe#185, fe#200, fe#202, SPEC-05, SPEC-06, SPEC-07, SPEC-08, D-007, D-008, meeting:2026-08-31, meeting:2026-09-03, notion:privacy-policy]
-verified: 2026-12-11
+sources: [fe#221, fe#185, fe#200, fe#202, SPEC-05, SPEC-06, SPEC-07, SPEC-08, D-007, D-008, meeting:2026-08-31, meeting:2026-09-03, notion:privacy-policy]
+verified: 2026-12-30
 ---
 
 # 여행 지도
@@ -23,6 +23,7 @@ verified: 2026-12-11
 - 1단계는 메인 화면이다. 한 곳만 등록해도 비어 보이지 않게 그 도 전체를 색칠한다 (SPEC-05 §1)
 - 2단계는 "우측 디자인 규칙 2번 시 ver. 참고"라고만 적혀 있고 본문이 없다 (SPEC-05 §2)
 - 3단계는 최대 줌인이며 가장 많이 뽑힌 키워드 스티커 1개를 보인다 (SPEC-05 §3)
+- 지도는 전 세계를 보인다. 해외는 국가 하나가 지역 하나라 시·군·구 단계가 없다. 0단계에서 가까운 나라의 핀은 묶어 보인다 (D-014, fe#221)
 
 ### 썸네일 스티커와 +N 툴팁
 
@@ -87,3 +88,4 @@ verified: 2026-12-11
 - [Q07](../open-questions.md#q07) 여행 앨범 탭 진입 조건 모순
 - [Q08](../open-questions.md#q08) 재방문·날짜는 없어짐(D-002, D-003). 원문의 관련 문구를 어떻게 읽을지만 남음
 - [Q27](../open-questions.md#q27) 해외 확장(D-014)에서 국가 세분화 시 기존 사진의 지역
+- [Q28](../open-questions.md#q28) V2에서 바뀔 예정: 팟 기반 핀·툴팁, 지도에서 시작하는 기록 입구(미확정)

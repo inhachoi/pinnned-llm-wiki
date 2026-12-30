@@ -1,8 +1,8 @@
 ---
 status: draft
 owner: ops
-sources: [fe:.github/workflows/deploy.yml, fe:.github/workflows/deploy-dev.yml, fe:.github/workflows/release-pr.yml, fe:vite.config.ts, fe#191, fe#192, app:README.md, analytics:README.md, blog:README.md, be:.github/workflows/deploy.yml, be:docker-compose.yml, be:infra/terraform/README.md, be:src/main/resources/application-dev.yml, thumbnail:.github/workflows/deploy.yml, notion:be-infra-guide]
-verified: 2026-12-04
+sources: [fe:.github/workflows/deploy.yml, fe:.github/workflows/deploy-dev.yml, fe:.github/workflows/release-pr.yml, fe:vite.config.ts, fe#191, fe#192, fe#229, be#51, app:README.md, analytics:README.md, blog:README.md, be:.github/workflows/deploy.yml, be:docker-compose.yml, be:infra/terraform/README.md, be:src/main/resources/application-dev.yml, thumbnail:.github/workflows/deploy.yml, notion:be-infra-guide]
+verified: 2026-12-30
 ---
 
 # 인프라 배치
@@ -19,7 +19,7 @@ verified: 2026-12-04
 | 분석 서버 | Railway 단일 인스턴스 + 영속 볼륨 | 분석 레포 `main` | [analytics-server](analytics-server.md) |
 | 블로그 | 미정 (정적 사이트) | 배포 절차 없음 | [blog](blog.md) |
 | Storybook | GitHub Pages | `storybook` 라벨이 붙은 PR마다, `dev` push마다 기본 페이지 | `fe:.github/workflows/storybook-deploy.yml`, `fe:.github/workflows/storybook-main.yml` |
-| API 서버 | OCI 컴퓨트 VM 1대, Docker 컨테이너 | BE 레포 `main` push → 이미지를 빌드해 SSH로 전송·재기동 | `be:.github/workflows/deploy.yml`, `be:docker-compose.yml` |
+| API 서버 | OCI 컴퓨트 VM 1대, Docker 컨테이너 | 운영은 Actions에서 수동 실행. BE 레포 `main` push는 개발 서버에만 배포된다 (be#51) | `be:.github/workflows/deploy.yml`, `be:.github/workflows/deploy-dev.yml`, `be:docker-compose.yml` |
 | DB | Oracle Autonomous Database | Flyway 마이그레이션이 앱 기동 시 적용 | `be:src/main/resources/application-dev.yml`, `be:src/main/resources/db/migration/` |
 | 이미지 저장소 | OCI Object Storage (S3 호환 API로 접근) | — | `be:src/main/kotlin/udumeoli/tripphoto/config/StorageProperties.kt` |
 | 썸네일 서비스 | OCI 컴퓨트 VM (API 서버와 다른 VM), systemd 서비스 | thumbnail 레포 `main` push → Go 바이너리를 SSH로 전송·재시작 | `thumbnail:.github/workflows/deploy.yml`, `be:infra/terraform/README.md` |
@@ -27,8 +27,9 @@ verified: 2026-12-04
 
 ## 브랜치·환경 (fe#191, fe#192)
 
-- FE 브랜치 흐름: feature → `dev`(개발 서버 배포) → 매주 월요일 릴리스 PR(`dev`→`main`, 자동 생성·병합은 사람) → `main`(운영 배포). 급한 수정만 `main`에 직행하고 `dev`에 다시 병합한다. 앱이 WebView라 `main` 병합이 곧 앱 반영이기 때문이다.
+- FE 브랜치 흐름: feature → `dev`(개발 서버 배포) → 매주 월요일 릴리스 PR(`dev`→`main`, 자동 생성. AI 검토와 CI를 통과하면 자동 병합하고, 로그인·업로드·저장 파일이 바뀌었으면 사람이 병합한다. 보류는 `hold` 라벨, fe#229) → `main`(운영 배포). 급한 수정만 `main`에 직행하고 `dev`에 다시 병합한다. 앱이 WebView라 `main` 병합이 곧 앱 반영이기 때문이다.
 - 릴리스 PR과 `main`→`dev` 동기화 PR은 반드시 merge commit으로 병합한다. squash·rebase는 이미 반영된 커밋이 다음 릴리스 PR에 계속 다시 잡힌다.
+- BE `main`에 머지된 기능이 운영에 있다고 가정하지 않는다. 운영 배포가 수동이라 FE가 먼저 나가면 없는 필드를 부르게 된다. 운영 스키마를 확인한다 (be#51).
 - 로컬·dev 프록시의 백엔드 주소는 `VITE_API_BASE_URL`을 따르고, 미설정이면 운영 서버다.
 - GA·Clarity·에러 수집은 dev에서 꺼진다 ([analytics.md](analytics.md)).
 - dev용 BE 준비(콜백 허용 목록·CORS·`FRONTEND_LOGIN_CALLBACK_URL`)는 fe#191 본문의 병합 후 할 일일 뿐 완료 여부는 확인 필요.

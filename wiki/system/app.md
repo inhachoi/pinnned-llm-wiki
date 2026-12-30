@@ -2,7 +2,7 @@
 status: current
 owner: fe
 sources: [app:README.md, app:App.tsx, fe#194, app:app.json, app:eas.json, app:src/url-policy.ts, app:docs/deeplink.md, app:docs/deploy.md, app:docs/app-store.md, app:docs/store-listing.md, app:docs/qa-checklist.md, app:TODO.md, app:app.config.ts, app:src/native-login.ts, app@496a0a8, app@7e5034d, fe:public/.well-known/apple-app-site-association, fe:vercel.json, fe#193, fe#195, fe#223]
-verified: 2026-12-02
+verified: 2026-12-30
 ---
 
 # 앱 (iOS·Android 래퍼)
@@ -46,7 +46,7 @@ verified: 2026-12-02
 - 정규화는 초대 코드가 영숫자 6자이고 inviteCode가 하나일 때만 한다. 형식이 맞지 않는 `pinnned://` 초대 링크와 외부 호스트는 버리고, www 링크는 정규화하지 못하면 원래 주소 그대로 연다. 코드 형식을 바꾸면 앱도 바꿔야 한다 (`app:src/url-policy.ts`, `app:App.tsx`).
 - `pinnned://` 초대 스킴 처리는 1.0.1부터 들어갔다. 초대 화면 이동을 확인한 것도 iOS 1.0.1뿐이고, 1.0.0 이하가 처리하지 못하는지는 확인 필요 (`app@496a0a8`, `app@7e5034d`, fe#194).
 - well-known 파일 두 개는 www에서 리다이렉트 없이 200, `application/json`으로 응답해야 한다. AASA는 확장자가 없어 웹이 헤더를 따로 지정한다 (`app:docs/deeplink.md`, `fe:vercel.json`).
-- Android `assetlinks.json`은 웹에 아직 없다(2026-12-02 운영 404). SHA-256 두 개(EAS 서명 키, Play 앱 서명 키)가 필요하고 Play 키는 첫 업로드 뒤에 알 수 있다. 없으면 Android에서 링크가 앱 대신 브라우저로 열린다 (`app:docs/deeplink.md`, `app:TODO.md`).
+- Android `assetlinks.json`은 웹에 있다(fe#225, 2026-12-30 운영 200·`application/json` 확인). 패키지 `kr.co.pinnned.app`, 지문 3개다. 앱 서명 키가 바뀌면 지문도 바꿔야 하고, 틀리면 링크가 앱 대신 브라우저로 열린다 (`app:docs/deeplink.md`, `fe:public/.well-known/assetlinks.json`).
 - iOS AASA 반영은 Apple CDN 캐시 때문에 최대 하루 걸린다. 딥링크·네이티브 로그인은 Expo Go에서 확인할 수 없고 빌드한 앱에서만 된다 (`app:docs/deeplink.md`, `app:docs/qa-checklist.md`).
 - iOS 로그인 복귀 경로 `pinnned://login/callback?code=`는 초대 스킴과 별개다. 초대 링크 처리를 바꿀 때 이 경로를 유지한다 (`app:src/url-policy.ts`, [app-bridge](../contract/app-bridge.md)).
 - 앱 안에서는 앱 실행 유도 팝업을 띄우지 않는다. 판별은 위 `PinnnedApp` 표시를 쓴다 (fe#194).
@@ -81,5 +81,5 @@ verified: 2026-12-02
 ## 확인 필요
 
 - 현재 iOS·Android 심사·출시 상태와 출시된 최소 앱 버전.
-- `assetlinks.json` 지문 값과 배포 시점.
+- `assetlinks.json` 지문 3개가 실제 서명 키와 맞는지, Android 기기에서 링크가 앱으로 열리는지 (fe#225).
 - 앱 개인정보처리방침에 Clarity 명시 여부, 분석 데이터와 로그인 사용자 연결 여부 (`app:TODO.md`).
