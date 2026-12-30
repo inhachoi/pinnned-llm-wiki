@@ -30,7 +30,7 @@ gh api repos/<repo>/pulls/<n>/comments --jq '.[] | {path, line, body, user: .use
 - `AGENTS.md` "수집"의 세 조건(대상 특정 + 결정 신호 + 뒤집히지 않음)을 모두 통과한 결정만 `raw/meetings/YYYY-MM-DD.md`에 적는다. 형식은 기존 `raw/meetings/` 파일을 따른다. 통과한 결정이 없으면 파일을 만들지 않는다.
 - 같은 날짜 파일이 이미 있으면 원문과 다시 대조해 바뀐 결정만 고친다.
 
-재료가 없으면 "대상 없음"을 출력하고 **커밋 없이 종료**한다.
+재료가 없으면 5절의 `log.md` 줄만 "대상 없음"으로 쓰고 종료한다.
 
 ## 2. 뽑기 (우선순위 순)
 
@@ -54,16 +54,12 @@ gh api repos/<repo>/pulls/<n>/comments --jq '.[] | {path, line, body, user: .use
 1. 고친 문장마다 근거 PR·원문을 다시 열어 대조한다.
 2. `wiki/contract/`를 고쳤으면 그 쪽 "확인 방법"의 읽기 전용 명령을 실행한다(`node -e`의 `fetch` 사용).
 3. 이번 주에 바뀐 코드 경로와 `wiki/index.md` 표가 겹치는 기존 쪽을 다시 읽고, 코드와 어긋난 문장을 고친다.
-4. `node scripts/lint.mjs`가 통과해야 한다. 실패하면 고치고, 못 고치면 `git checkout -- . && git clean -fd`로 되돌리고 종료한다.
+4. `node scripts/lint.mjs`가 통과해야 한다. 실패하면 고치고, 못 고치면 고친 문장을 되돌리고 `log.md`에 확인 필요로 적는다. 쪽이 줄 상한에 걸리면 겹치거나 해결된 문장을 줄이거나 쪽을 나눈다. 상한 때문에 재료를 버리지 않는다.
 
 ## 5. 반영
 
-`wiki/log.md`에 한 줄을 추가한다: `## [<today>] ingest | 반영 N건 / 확인 필요 M건 / 버림 K건 — <한 줄 요약>`
+`wiki/log.md` 끝에 한 줄을 **항상** 추가한다(반영이 0건이어도): `## [<today>] ingest | 반영 N건 / 확인 필요 M건 / 버림 K건 — <한 줄 요약>`
 
-```bash
-git add -A
-git commit -m "docs: 주간 수집 <since>~<until> (반영 N, 확인 필요 M)"
-git push origin HEAD:main
-```
+요약에는 본문에 `wiki:` 줄이 있던 PR(`fe#n`·`be#n`)과 받은 회의록(`meeting:YYYY-MM-DD`)을 **빠짐없이** 적는다. 버렸으면 이유를 적는다. 하나라도 없으면 워크플로우가 실패로 처리하고 아무것도 저장하지 않는다.
 
-변경이 없으면 커밋하지 않는다. 마지막에 반영·확인 필요·버림 목록을 출력한다.
+커밋과 push는 하지 않는다. 워크플로우가 점검한 뒤 저장한다. 마지막에 반영·확인 필요·버림 목록을 출력한다.
