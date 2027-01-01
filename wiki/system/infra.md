@@ -1,8 +1,8 @@
 ---
 status: draft
 owner: ops
-sources: [fe:.github/workflows/deploy.yml, fe:.github/workflows/deploy-dev.yml, fe:.github/workflows/release-pr.yml, fe:vite.config.ts, fe#191, fe#192, fe#229, be#51, app:README.md, analytics:README.md, blog:README.md, be:.github/workflows/deploy.yml, be:docker-compose.yml, be:infra/terraform/README.md, be:src/main/resources/application-dev.yml, thumbnail:.github/workflows/deploy.yml, notion:be-infra-guide]
-verified: 2026-12-30
+sources: [fe:.github/workflows/deploy.yml, fe:.github/workflows/deploy-dev.yml, fe:.github/workflows/release-pr.yml, fe:vite.config.ts, fe#191, fe#192, fe#229, fe#232, be#51, app:README.md, analytics:README.md, blog:README.md, be:.github/workflows/deploy.yml, be:docker-compose.yml, be:infra/terraform/README.md, be:src/main/resources/application-dev.yml, thumbnail:.github/workflows/deploy.yml, notion:be-infra-guide]
+verified: 2027-01-01
 ---
 
 # 인프라 배치
@@ -28,6 +28,8 @@ verified: 2026-12-30
 ## 브랜치·환경 (fe#191, fe#192)
 
 - FE 브랜치 흐름: feature → `dev`(개발 서버 배포) → 매주 월요일 릴리스 PR(`dev`→`main`, 자동 생성. AI 검토와 CI를 통과하면 자동 병합하고, 로그인·업로드·저장 파일이 바뀌었으면 사람이 병합한다. 보류는 `hold` 라벨, fe#229) → `main`(운영 배포). 급한 수정만 `main`에 직행하고 `dev`에 다시 병합한다. 앱이 WebView라 `main` 병합이 곧 앱 반영이기 때문이다.
+- 버전은 `v1.0`부터 두 자리다. 기능(`feat`)이 있는 운영 배포마다 GitHub 릴리즈를 하나 만들고 뒷자리를 올린다. 본문에는 새 기능과 설명만 싣고, 수정만 있는 배포는 릴리즈를 만들지 않는다. 앞자리는 수동 실행으로만 올린다. 실제 릴리즈 생성은 첫 운영 배포에서 확인 필요 (fe#232, `fe:.github/workflows/deploy.yml`).
+- `feat` 커밋의 제목과 첫 설명 줄이 릴리즈에 그대로 공개된다. 사용자가 겪는 변화가 아니면 `ci`·`chore` 등으로 적는다 (fe#232).
 - 릴리스 PR과 `main`→`dev` 동기화 PR은 반드시 merge commit으로 병합한다. squash·rebase는 이미 반영된 커밋이 다음 릴리스 PR에 계속 다시 잡힌다.
 - BE `main`에 머지된 기능이 운영에 있다고 가정하지 않는다. 운영 배포가 수동이라 FE가 먼저 나가면 없는 필드를 부르게 된다. 운영 스키마를 확인한다 (be#51).
 - 로컬·dev 프록시의 백엔드 주소는 `VITE_API_BASE_URL`을 따르고, 미설정이면 운영 서버다.
